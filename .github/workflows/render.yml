@@ -1,3 +1,115 @@
+name: Render Untold Story
+on:
+  push:
+    paths:
+      - 'stories/*.json'
+  workflow_dispatch:
+    inputs:
+      story:
+        description: Story JSON path inside stories/
+        required: true
+        default: stories/demo-hybrid.json
+      preview:
+        description: Render a low-resolution preview
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Select new and changed stories
+        id: selection
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          MANUAL_STORY: ${{ inputs.story }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+
+          pattern = re.compile(r"stories/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.json")
+          def git(*args):
+              return subprocess.check_output(["git", *args]).decode("utf-8", errors="surrogateescape")
+
+          if os.environ["EVENT_NAME"] == "workflow_dispatch":
+              paths = [os.environ["MANUAL_STORY"]]
+              if not pattern.fullmatch(paths[0]) or not Path(paths[0]).is_file():
+                  raise SystemExit("Invalid or missing manual story JSON: " + paths[0])
+          else:
+              root_import = False
+              before, after = os.environ["BEFORE"], os.environ["AFTER"]
+              if not before or set(before) == {"0"}:
+                  # GitHub Actions push payloads may omit per-commit added/modified arrays.
+                  # For a new branch use the parent of the first commit from the push.
+                  event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+                  commits = event.get("commits", [])
+                  first = (commits[0].get("id") if commits else None) or after
+                  # Verify the commit exists before treating absence of a parent as a root import.
+                  git("cat-file", "-e", first + "^{commit}")
+                  try:
+                      parent = git("rev-parse", "--quiet", "--verify", first + "^").strip()
+                  except subprocess.CalledProcessError:
+                      root_import = True
+                      parent = git("hash-object", "-t", "tree", "/dev/null").strip()
+                      print("Initial repository import: select only self-contained autoNarration stories.")
+                  paths = git("diff", "--no-renames", "--diff-filter=AM", "--name-only", "-z", parent, after, "--", "stories/").split("\0")
+              else:
+                  # Compare the entire pushed range, not just the latest commit.
+                  try:
+                      paths = git("diff", "--no-renames", "--diff-filter=AM", "--name-only", "-z", before, after, "--", "stories/").split("\0")
+                  except subprocess.CalledProcessError:
+                      subprocess.run(["git", "fetch", "origin", before], check=True)
+                      paths = git("diff", "--no-renames", "--diff-filter=AM", "--name-only", "-z", before, after, "--", "stories/").split("\0")
+              invalid = [p for p in paths if p.startswith("stories/") and p.endswith(".json") and "/" not in p[len("stories/"):] and Path(p).is_file() and not pattern.fullmatch(p)]
+              if invalid:
+                  raise SystemExit("Invalid story filename (use ASCII letters, digits, hyphen, underscore, dot): " + repr(invalid))
+              paths = sorted({p for p in paths if pattern.fullmatch(p) and Path(p).is_file()})
+              if root_import:
+                  selected = []
+                  for p in paths:
+                      try:
+                          story = json.loads(Path(p).read_text(encoding="utf-8-sig"))
+                      except (ValueError, OSError) as exc:
+                          print("Skipping unreadable initial-import JSON:", p, str(exc))
+                          continue
+                      if isinstance(story, dict) and story.get("autoNarration") is True:
+                          selected.append(p)
+                      else:
+                          print("Skipping legacy/demo on initial import:", p)
+                  paths = selected
+          Path(os.environ["RUNNER_TEMP"], "untold-story-list.txt").write_text("".join(p + "\n" for p in paths))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"count={len(paths)}\n")
+          print("Selected:", paths)
+          PY
+      - uses: actions/setup-node@v4
+        if: steps.selection.outputs.count != '0'
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Dependencies
+        if: steps.selection.outputs.count != '0'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libnss3 libatk-bridge2.0-0 libgbm1 libgtk-3-0 libasound2t64 ffmpeg
+          npm ci
+      - name: Test engine
+        if: steps.selection.outputs.count != '0'
+        run: |
+          npm run typecheck
+          npm test
+      - name: Validate, synthesize Hindi narration and render each selected story
+        id: render
+        if: steps.selection.outputs.count != '0'
+        env:
           EVENT_NAME: ${{ github.event_name }}
           PREVIEW: ${{ inputs.preview }}
           RENDER_GL: swangle
