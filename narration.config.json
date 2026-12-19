@@ -1,0 +1,11 @@
+{
+  "language": "hi-IN",
+  "engine": "kokoro-onnx",
+  "voice": "hm_omega",
+  "speed": 1.08,
+  "sentencePauseSeconds": 0.18,
+  "linePauseSeconds": 0.24,
+  "threads": 2,
+  "fallback": "error",
+  "delivery": "historical"
+}

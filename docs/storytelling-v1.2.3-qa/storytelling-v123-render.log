@@ -1,0 +1,17 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> untold-story@1.2.2 storytelling:preview
+> node scripts/render.mjs stories/bhopal-storytelling-preview.json --documentary-review
+
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+90%
+100%
+Rendered: /workspace/scratch/220ad41602a2/storytelling-v123/Untold-Story-V1.2.3/out/bhopal-storytelling-preview-hybrid-documentary-review.mp4

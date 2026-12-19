@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "title": "घाटी में बदलता मौसम",
+    "kind": "fictional_demo",
+    "disclaimer": "काल्पनिक तकनीकी प्रदर्शन • वास्तविक घटना का फुटेज नहीं",
+    "sources": []
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24
+  },
+  "scenes": [
+    {
+      "type": "landscape",
+      "duration": 6,
+      "caption": "हरी घाटी में एक शांत गाँव",
+      "environment": "mountain_valley",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "aerial",
+      "flood": 0
+    },
+    {
+      "type": "landscape",
+      "duration": 6,
+      "caption": "बादलों के साथ शुरू हुई बारिश",
+      "environment": "mountain_valley",
+      "weather": "rain",
+      "lighting": "overcast",
+      "camera": "orbit",
+      "flood": 0
+    },
+    {
+      "type": "landscape",
+      "duration": 6,
+      "caption": "नदी का पानी धीरे-धीरे बढ़ा",
+      "environment": "mountain_valley",
+      "weather": "rain",
+      "lighting": "overcast",
+      "camera": "aerial",
+      "flood": 1
+    },
+    {
+      "type": "landscape",
+      "duration": 6,
+      "caption": "रात में नदी के किनारे का दृश्य",
+      "environment": "mountain_valley",
+      "weather": "rain",
+      "lighting": "night",
+      "camera": "push",
+      "flood": 0.8
+    }
+  ],
+  "config": {
+    "animationMode": "hybrid",
+    "quality": "medium"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "meta": {
+    "title": "भोपाल गैस त्रासदी — भाग 2: शहर पर असर",
+    "kind": "documentary",
+    "disclaimer": "सांकेतिक पुनर्निर्माण; वास्तविक फुटेज नहीं।",
+    "sources": [
+      {
+        "title": "S1 | Department of Chemicals and Petrochemicals, Bhopal Gas Leak Disaster",
+        "url": "https://chemicals.gov.in/bhopal-gas-leak-disaster"
+      },
+      {
+        "title": "S2 | ICMR Bhopal Gas Report, Introduction",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720337800_bhopal_gas_report.pdf"
+      },
+      {
+        "title": "S3 | ICMR clinical technical report",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720338021_tech_rep_clinical.pdf"
+      }
+    ]
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24
+  },
+  "config": {
+    "animationMode": "hybrid",
+    "quality": "medium"
+  },
+  "intro": {
+    "enabled": true,
+    "duration": 5,
+    "style": "historical",
+    "title": "भोपाल गैस त्रासदी — भाग 2",
+    "titleAnimation": true,
+    "music": true,
+    "mode": "inherit",
+    "text": "भोपाल त्रासदी, दूसरा भाग।"
+  },
+  "scenes": [
+    {
+      "type": "landscape",
+      "caption": "रिहायशी आबादी प्रभावित",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "night",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [
+        "people"
+      ],
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "chapter": "01 | गैस का असर",
+      "narration": {
+        "lines": [
+          "पिछले भाग में हमने जाना कि भोपाल के कारखाने से जहरीली गैस निकली थी।",
+          "उस गैस के संपर्क में आने से लोगों को सांस लेने में तकलीफ और आंखों में जलन होने लगी।",
+          "प्रभावित परिवार मदद की तलाश में घरों से बाहर निकले।"
+        ],
+        "actions": [
+          {
+            "action": "people_walk",
+            "lineIndex": 2,
+            "duration": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "caption": "चिकित्सा और राहत सेवाएं",
+      "environment": "industrial_city",
+      "industrialView": "hospital",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "chapter": "02 | राहत और उपचार",
+      "narration": {
+        "lines": [
+          "इतने बड़े संकट के बीच अस्पतालों पर अचानक भारी जिम्मेदारी आ गई। चिकित्सा सेवाओं ने प्रभावित लोगों को राहत देने की कोशिश की।",
+          "भारतीय आयुर्विज्ञान अनुसंधान परिषद के अनुमान के मुताबिक, करीब पांच लाख इक्कीस हजार लोग गैस के संपर्क से प्रभावित हुए।"
+        ],
+        "actions": [
+          {
+            "action": "ambulance_move",
+            "lineIndex": 0,
+            "duration": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "caption": "मानवीय क्षति • पीड़ितों की स्मृति",
+      "environment": "industrial_city",
+      "industrialView": "memorial",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [],
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "chapter": "03 | मानवीय क्षति",
+      "narration": {
+        "lines": [
+          "इस त्रासदी में हजारों जानें गईं। बहुत से परिवारों ने अपने प्रियजनों को खो दिया।",
+          "जो लोग बच गए, उनमें से कई को लंबे समय तक स्वास्थ्य संबंधी मुश्किलों का सामना करना पड़ा।",
+          "लेकिन कहानी यहां खत्म नहीं हुई। अगले भाग में जानेंगे कि राहत, मुआवजे और जवाबदेही के लिए आगे क्या हुआ।"
+        ]
+      }
+    }
+  ],
+  "autoNarration": true,
+  "narrationStyle": "historical"
+}

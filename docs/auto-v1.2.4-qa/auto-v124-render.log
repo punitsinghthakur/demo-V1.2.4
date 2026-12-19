@@ -1,0 +1,24 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> untold-story@1.2.4 render
+> node scripts/render.mjs stories/auto-narration-test.json
+
+Prepared scene 1 duration 4.667
+Prepared: /workspace/scratch/220ad41602a2/auto-v124/Untold-Story-V1.2.4/out/prepared/auto-narration-test.json
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+90%
+100%
+Rendered: /workspace/scratch/220ad41602a2/auto-v124/Untold-Story-V1.2.4/out/auto-narration-test-2d.mp4
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

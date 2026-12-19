@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "title": "घाटी — V1.1.1 एनिमेशन परीक्षण",
+    "kind": "fictional_demo",
+    "disclaimer": "काल्पनिक तकनीकी प्रदर्शन • वास्तविक घटना का फुटेज नहीं",
+    "sources": []
+  },
+  "settings": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 12
+  },
+  "scenes": [
+    {
+      "type": "landscape",
+      "duration": 1,
+      "caption": "हरी घाटी में गाँव और लोग",
+      "environment": "mountain_valley",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "aerial",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [
+        "people",
+        "car",
+        "train",
+        "helicopter"
+      ],
+      "audio": {
+        "ambient": "nature",
+        "ambientVolume": 0.8
+      }
+    },
+    {
+      "type": "landscape",
+      "duration": 1,
+      "caption": "बारिश में पहाड़ी गाँव",
+      "environment": "mountain_valley",
+      "weather": "rain",
+      "lighting": "overcast",
+      "camera": "orbit",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [
+        "people",
+        "car",
+        "train",
+        "helicopter"
+      ],
+      "audio": {
+        "ambient": "rain",
+        "ambientVolume": 0.7
+      }
+    }
+  ],
+  "config": {
+    "animationMode": "hybrid",
+    "quality": "medium"
+  }
+}

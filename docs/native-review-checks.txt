@@ -1,0 +1,3 @@
+Video: {"programs": [], "stream_groups": [], "streams": [{"codec_name": "h264", "width": 1280, "height": 720, "avg_frame_rate": "12/1", "duration": "443.750000", "nb_frames": "5325"}, {"codec_name": "aac", "avg_frame_rate": "0/0", "duration": "443.750000", "nb_frames": "10402"}], "format": {"duration": "443.750000", "size": "20757214"}}
+Expected frames 5325 cue checks [(5, 'gas_visual', 118.58333333333333), (6, 'gas_visual', 133.91666666666666), (6, 'people_walk', 153.91666666666666), (7, 'people_walk', 158.16666666666666), (8, 'ambulance_move', 182.5)]
+All source WAVs and scheduled cue offsets verified

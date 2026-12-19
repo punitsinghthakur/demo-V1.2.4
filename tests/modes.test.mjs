@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {configFor,modeFor} from '../scripts/config.mjs';
+import {readStory,validate} from '../scripts/validate.mjs';
+const demo=()=>readStory('stories/valley-v1.1.json');
+for(const m of ['2d','3d','hybrid'])test('global mode '+m,()=>{const s=demo();s.config.animationMode=m;validate(s);assert.ok(s.scenes.every(x=>modeFor(s,x)===m))});
+test('hybrid permits scene choices',()=>{const s=readStory('stories/demo-hybrid.json');assert.deepEqual(s.scenes.map(x=>modeFor(s,x)),['2d','3d','hybrid','hybrid'])});
+test('strict mode rejects incompatible override',()=>{const s=demo();s.config.animationMode='2d';s.scenes[0].animationMode='3d';assert.throws(()=>validate(s),/conflicts/)});
+test('3d rejects flat timeline',()=>{const s=readStory('stories/valley-demo.json');s.config={animationMode:'3d'};assert.throws(()=>validate(s),/timeline2d/)});
+test('invalid palette and numeric settings rejected',()=>{const s=demo();s.config.colors={palette:'invalid'};assert.throws(()=>validate(s),/palette/);s.config.colors={saturation:9};assert.throws(()=>validate(s),/saturation/)});
+test('scene settings merge without mutating global settings',()=>{const s=demo();s.config.colors={contrast:1.3};s.scenes[0].config={colors:{palette:'warm'}};assert.equal(configFor(s,s.scenes[0]).colors.contrast,1.3);assert.equal(configFor(s).colors.palette,'auto')});
+test('invalid quality, environment and seed rejected',()=>{for(const [k,v] of [['quality','ultra'],['environment',{fog:'yes'}],['seed',-1]]){const s=demo();s.config[k]=v;assert.throws(()=>validate(s))}});
+test('custom color overrides validate and merge',()=>{const s=demo();s.config.colors={custom:{sky:'#112233',grass:'#446644'}};s.scenes[0].config={colors:{custom:{sky:'#abcdef'}}};assert.deepEqual(configFor(s,s.scenes[0]).colors.custom,{sky:'#abcdef',grass:'#446644'});s.config.colors.custom.sky='red';assert.throws(()=>validate(s),/custom palette/)});

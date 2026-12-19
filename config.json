@@ -1,0 +1,7 @@
+{
+  "animationMode": "hybrid",
+  "quality": "medium",
+  "colors": {"palette":"auto","saturation":1.18,"brightness":1,"contrast":1.06},
+  "environment": {"shadows":true,"textures":true,"fog":true},
+  "seed": 291
+}

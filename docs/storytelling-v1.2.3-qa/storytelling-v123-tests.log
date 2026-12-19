@@ -1,0 +1,55 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> untold-story@1.2.2 test
+> node --test tests/*.test.mjs
+
+✔ enhanced story has original assets and sound (4.543521ms)
+✔ asset validation rejects duplicate and unavailable IDs (1.60422ms)
+✔ audio scheme rejects URL and unsafe relative filenames (1.73102ms)
+✔ audio volume and ambient validation (0.602104ms)
+✔ generated ambience exists as local PCM wav (2.292631ms)
+✔ strict modes still validate same assets after explicit overrides removed (1.212493ms)
+✔ fall stays at starting position before cue and progresses only afterward (4.221383ms)
+✔ invalid cues rejected (2.513767ms)
+✔ cue requires correct asset (0.608585ms)
+✔ cue progress defaults preserve legacy scenes (0.481619ms)
+✔ documentary allows natural 5–8 minute narration with sources and clips (6.461129ms)
+✔ gas visual held until cue; motion aligned to measured phrase (2.042757ms)
+✔ industrial scene insists on view and valid environment (5.065393ms)
+✔ both strict modes compatible with industrial landscape scenes excluding sources slate (3.183085ms)
+✔ legacy off and explicit switch off (3.797237ms)
+✔ opening frame offset is exact (1.643602ms)
+✔ intro 2–5 seconds plus local voice required (0.500259ms)
+✔ intro follows strict global mode and rejects conflict (0.3772ms)
+✔ intro clone never copies action, narration, or actors (0.799231ms)
+✔ storytelling preserves line group timing and profile pacing (0.701529ms)
+✔ explicit phrase plan rejects different words or bad pauses (0.370197ms)
+✔ global mode 2d (3.997665ms)
+✔ global mode 3d (0.666576ms)
+✔ global mode hybrid (0.3934ms)
+✔ hybrid permits scene choices (1.811298ms)
+✔ strict mode rejects incompatible override (0.890617ms)
+✔ 3d rejects flat timeline (0.639116ms)
+✔ invalid palette and numeric settings rejected (0.571152ms)
+✔ scene settings merge without mutating global settings (0.476795ms)
+✔ invalid quality, environment and seed rejected (1.089514ms)
+✔ custom color overrides validate and merge (1.208199ms)
+✔ default is Hindi native neural model only (1.960118ms)
+✔ reject English voice and automatic fallback (0.682554ms)
+✔ allow four Hindi voices, reject unreasonable speeds (0.606461ms)
+✔ split Hindi sentence boundaries and reject romanized input (2.805908ms)
+✔ PCM output reflects accurate real sample duration (11.756808ms)
+✔ 30-second reference story is valid (7.401159ms)
+✔ reject unsupported environment (0.813521ms)
+✔ reject invalid flood level (0.378094ms)
+✔ reject empty documentaries sources (0.243574ms)
+✔ reject malformed scene (0.321394ms)
+✔ reject unsupported type (0.512072ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 270.051047

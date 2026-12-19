@@ -1,0 +1,426 @@
+{
+  "meta": {
+    "title": "भोपाल गैस त्रासदी — 1984",
+    "kind": "documentary",
+    "disclaimer": "सांकेतिक पुनर्निर्माण; वास्तविक फुटेज नहीं। हिंदी न्यूरल वाचन।",
+    "sources": [
+      {
+        "title": "S1 | Department of Chemicals and Petrochemicals, Bhopal Gas Leak Disaster",
+        "url": "https://chemicals.gov.in/bhopal-gas-leak-disaster"
+      },
+      {
+        "title": "S2 | ICMR Bhopal Gas Report, Introduction",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720337800_bhopal_gas_report.pdf"
+      },
+      {
+        "title": "S3 | ICMR clinical technical report",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720338021_tech_rep_clinical.pdf"
+      },
+      {
+        "title": "S4 | Supreme Court judgment, 14 March 2023 (reported by Patna High Court)",
+        "url": "https://patnahighcourt.gov.in/ILR/viewpdf.aspx?ID=MjQ2-JAMhx5q0cHQ%3D&T=EN"
+      }
+    ]
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24
+  },
+  "config": {
+    "animationMode": "hybrid",
+    "quality": "medium"
+  },
+  "scenes": [
+    {
+      "type": "landscape",
+      "duration": 26.041666666666668,
+      "caption": "भोपाल • 2 दिसंबर 1984",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "night",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-01.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "01 | भोपाल, 1984"
+    },
+    {
+      "type": "landscape",
+      "duration": 27.125,
+      "caption": "आबादी और औद्योगिक विकास",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-02.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "02 | औद्योगिक शहर",
+      "info": {
+        "heading": "औद्योगिक शहर",
+        "items": [
+          "कीटनाशक उत्पादन",
+          "पास की रिहायशी आबादी",
+          "समुदाय की सुरक्षा"
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "duration": 25.541666666666668,
+      "caption": "यूनियन कार्बाइड इंडिया लिमिटेड",
+      "environment": "industrial_city",
+      "industrialView": "factory",
+      "weather": "clear",
+      "lighting": "night",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-03.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "03 | कारखाना"
+    },
+    {
+      "type": "landscape",
+      "duration": 28.041666666666668,
+      "caption": "सुरक्षा तंत्र की गंभीर विफलता",
+      "environment": "industrial_city",
+      "industrialView": "factory",
+      "weather": "clear",
+      "lighting": "night",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-04.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "04 | सुरक्षा",
+      "info": {
+        "heading": "सुरक्षा प्रबंधन",
+        "items": [
+          "निगरानी",
+          "प्रशिक्षण",
+          "संस्थागत जवाबदेही"
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "duration": 26.75,
+      "caption": "दिसंबर की रात • फैक्ट्री",
+      "environment": "industrial_city",
+      "industrialView": "factory",
+      "weather": "clear",
+      "lighting": "night",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-05.wav",
+        "narrationVolume": 0.92
+      },
+      "cues": [
+        {
+          "action": "gas_visual",
+          "at": 11.625,
+          "duration": 5,
+          "line": "जहरीली गैस वातावरण में निकल गई"
+        }
+      ],
+      "chapter": "05 | रिसाव"
+    },
+    {
+      "type": "landscape",
+      "duration": 24.208333333333332,
+      "caption": "भोपाल की रिहायशी आबादी",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "night",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [
+        "people"
+      ],
+      "audio": {
+        "narration": "bhopal-native-06.wav",
+        "narrationVolume": 0.92
+      },
+      "cues": [
+        {
+          "action": "gas_visual",
+          "at": 0.25,
+          "duration": 5,
+          "line": "रिहायशी आबादी गैस से प्रभावित हुई"
+        },
+        {
+          "action": "people_walk",
+          "at": 20.25,
+          "duration": 3.958333333333332,
+          "line": "लोग सहायता खोजने लगे"
+        }
+      ],
+      "chapter": "06 | शहर पर असर"
+    },
+    {
+      "type": "landscape",
+      "duration": 24.291666666666668,
+      "caption": "लोग सहायता की तलाश में",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "night",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [
+        "people"
+      ],
+      "audio": {
+        "narration": "bhopal-native-07.wav",
+        "narrationVolume": 0.92
+      },
+      "cues": [
+        {
+          "action": "people_walk",
+          "at": 0.25,
+          "duration": 5,
+          "line": "आपातकालीन सहायता की तलाश"
+        }
+      ],
+      "chapter": "07 | राहत की तलाश"
+    },
+    {
+      "type": "landscape",
+      "duration": 27.125,
+      "caption": "अस्पताल और चिकित्सा सेवाएं",
+      "environment": "industrial_city",
+      "industrialView": "hospital",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-08.wav",
+        "narrationVolume": 0.92
+      },
+      "cues": [
+        {
+          "action": "ambulance_move",
+          "at": 0.25,
+          "duration": 5,
+          "line": "चिकित्सा और राहत सेवाएं"
+        }
+      ],
+      "chapter": "08 | चिकित्सा सहायता"
+    },
+    {
+      "type": "landscape",
+      "duration": 27.833333333333332,
+      "caption": "ICMR का अनुमान • लगभग 5.21 लाख प्रभावित",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-09.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "09 | प्रभावित लोग",
+      "info": {
+        "heading": "ICMR का अनुमान",
+        "stat": "5.21 लाख",
+        "detail": "गैस के संपर्क से प्रभावित लोग"
+      }
+    },
+    {
+      "type": "landscape",
+      "duration": 27.708333333333332,
+      "caption": "शुरुआती 72 घंटे • लगभग 2,000 मौतें (ICMR अनुमान)",
+      "environment": "industrial_city",
+      "industrialView": "memorial",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-10.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "10 | मानवीय क्षति"
+    },
+    {
+      "type": "landscape",
+      "duration": 29.666666666666668,
+      "caption": "आंखों और फेफड़ों पर गंभीर प्रभाव",
+      "environment": "industrial_city",
+      "industrialView": "hospital",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-11.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "11 | स्वास्थ्य प्रभाव",
+      "info": {
+        "heading": "चिकित्सा अनुसंधान",
+        "items": [
+          "श्वसन तंत्र",
+          "आंखें",
+          "दीर्घकालीन निगरानी"
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "duration": 28.458333333333332,
+      "caption": "दीर्घकालीन चिकित्सा अनुसंधान",
+      "environment": "industrial_city",
+      "industrialView": "hospital",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-12.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "12 | वैज्ञानिक अनुसंधान"
+    },
+    {
+      "type": "landscape",
+      "duration": 25,
+      "caption": "1985 • गैस पीड़ितों के दावों से संबंधित कानून",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-13.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "13 | कानून और मुआवजा",
+      "info": {
+        "heading": "दावों का कानून",
+        "stat": "1985",
+        "detail": "पीड़ितों के दावे और कानूनी प्रतिनिधित्व"
+      }
+    },
+    {
+      "type": "landscape",
+      "duration": 29.708333333333332,
+      "caption": "1989 • 47 करोड़ अमेरिकी डॉलर का समझौता",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-14.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "14 | समझौता",
+      "info": {
+        "heading": "1989 का समझौता",
+        "stat": "$470M",
+        "detail": "47 करोड़ अमेरिकी डॉलर"
+      }
+    },
+    {
+      "type": "landscape",
+      "duration": 27.416666666666668,
+      "caption": "निगरानी • प्रशिक्षण • जवाबदेही",
+      "environment": "industrial_city",
+      "industrialView": "factory",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-15.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "15 | औद्योगिक सीख"
+    },
+    {
+      "type": "landscape",
+      "duration": 30.375,
+      "caption": "भोपाल की स्मृति • मानव जीवन सबसे पहले",
+      "environment": "industrial_city",
+      "industrialView": "memorial",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narration": "bhopal-native-16.wav",
+        "narrationVolume": 0.92
+      },
+      "chapter": "16 | स्मृति और भविष्य"
+    },
+    {
+      "type": "timeline2d",
+      "duration": 8,
+      "caption": "स्रोत और ऐतिहासिक दस्तावेज़",
+      "steps": [
+        "भारत सरकार • रसायन विभाग",
+        "ICMR • चिकित्सा अनुसंधान",
+        "सर्वोच्च न्यायालय • 2023"
+      ],
+      "note": "विस्तृत स्रोत और लिंक साथ दिए गए शोध दस्तावेज़ में।"
+    }
+  ],
+  "intro": {
+    "enabled": true,
+    "duration": 5,
+    "style": "historical",
+    "title": "भोपाल गैस त्रासदी",
+    "narration": "storytelling-intro.wav",
+    "titleAnimation": true,
+    "music": true,
+    "mode": "inherit"
+  }
+}

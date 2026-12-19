@@ -1,0 +1,15 @@
+export type Mode='2d'|'3d'|'hybrid';
+export type Palette='auto'|'vibrant'|'warm'|'disaster'|'night';
+export type ColorOverrides=Partial<Record<'sky'|'horizon'|'far'|'mid'|'grass'|'leaf'|'water'|'stone',string>>&{roof?:[string,string,string,string]};
+export type Config={animationMode:Mode;quality:'low'|'medium'|'high';colors:{palette:Palette;saturation:number;brightness:number;contrast:number;custom?:ColorOverrides};environment:{shadows:boolean;textures:boolean;fog:boolean};seed:number};
+export type Settings=Partial<Omit<Config,'colors'|'environment'>>&{colors?:Partial<Config['colors']>;environment?:Partial<Config['environment']>};
+export type AssetId="people"|"car"|"train"|"helicopter";
+export type Action='person_fall'|'people_walk'|'car_move'|'train_move'|'helicopter_move'|'flood_rise'|'gas_visual'|'ambulance_move';
+export type ActionCue={action:Action;at:number;duration:number;line?:string;narration?:string};
+export type SceneAudio={ambient?:"nature"|"rain"|"river";ambientVolume?:number;narration?:string;narrationVolume?:number};
+type Base={cues?:ActionCue[];audio?:SceneAudio;duration:number;caption:string;animationMode?:Mode;config?:Settings};
+export type Scene3D=Base&{type:'world3d'|'landscape';assets?:AssetId[];environment:'mountain_valley'|'industrial_city';industrialView?:'city'|'factory'|'hospital'|'memorial';chapter?:string;info?:{heading:string;stat?:string;detail?:string;items?:string[]};weather:'clear'|'rain'|'snow';lighting:'day'|'overcast'|'night';camera:'aerial'|'orbit'|'push'|'pan';flood:number};
+export type Timeline=Base&{type:'timeline2d';steps:string[];note?:string};
+export type Scene=Scene3D|Timeline;
+export type StoryIntro={enabled:boolean;duration:number;style:'historical'|'suspense'|'emotional'|'informative';title:string;narration:string;titleAnimation:boolean;music:boolean;mode:'inherit'|Mode};
+export type Story={intro?:StoryIntro;meta:{title:string;kind:'fictional_demo'|'documentary';disclaimer:string;sources:{title:string;url:string}[]};settings:{width:number;height:number;fps:number};config?:Settings;scenes:Scene[]};

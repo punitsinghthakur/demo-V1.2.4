@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {validateAutoStory,validate} from '../scripts/validate.mjs';
+import {timedScene} from '../scripts/prepare-story.mjs';
+const base=()=>JSON.parse(fs.readFileSync('tests/fixtures/auto-narration-test.json'));
+test('text-only Hindi story validates without existing WAV',()=>{const s=base();assert.equal(s.intro.narration,undefined);assert.equal(s.scenes[0].audio.narration,undefined);validateAutoStory(s);assert.equal(s.scenes[0].duration,undefined)});
+test('auto format rejects missing intro text and old audio filename',()=>{for(const invalid of [{text:''},{narration:'missing.wav'}]){const s=base();Object.assign(s.intro,invalid);assert.throws(()=>validateAutoStory(s));}});
+test('auto format allows explicit opening off',()=>{const s=base();s.intro={enabled:false};validateAutoStory(s)});
+test('auto format rejects out-of-range index and manual timestamps',()=>{let s=base();s.scenes[0].narration.actions[0].lineIndex=1;assert.throws(()=>validateAutoStory(s));s=base();s.scenes[0].cues=[];assert.throws(()=>validateAutoStory(s))});
+test('auto format rejects unsupported action or missing actor',()=>{let s=base();s.scenes[0].narration.actions[0].action='fake';assert.throws(()=>validateAutoStory(s));s=base();s.scenes[0].assets=[];assert.throws(()=>validateAutoStory(s))});
+test('auto format rejects non-Hindi source',()=>{const s=base();s.scenes[0].narration.lines=['English text'];assert.throws(()=>validateAutoStory(s))});
+test('scene cue waits until spoken line ends and extends duration',()=>{const s=base(),r={audio:new Float32Array(24000*2),statements:[{lineIndex:0,end:1.91}]};const o=timedScene(s.scenes[0],r,24,'test.wav');assert.ok(o.cues[0].at>=1.91);assert.ok(o.duration+1e-8>=o.cues[0].at+2);assert.equal(o.narration,undefined);assert.equal(o.audio.narration,'test.wav');s.scenes=[o];s.intro={enabled:false};delete s.autoNarration;validate(s)});
+test('automatic timing rejects scene over 60 seconds',()=>{const s=base(),r={audio:new Float32Array(24000*60),statements:[{lineIndex:0,end:59.9}]};assert.throws(()=>timedScene(s.scenes[0],r,24,'test.wav'),/60 seconds/)});
+test('strict modes remain enforceable for auto inputs',()=>{const s=base();s.config.animationMode='3d';assert.throws(()=>validateAutoStory(s))});
+test('all three Bhopal source files validate',()=>{for(let i=1;i<=3;i++)validateAutoStory(JSON.parse(fs.readFileSync('stories/bhopal-part-0'+i+'.json')))});

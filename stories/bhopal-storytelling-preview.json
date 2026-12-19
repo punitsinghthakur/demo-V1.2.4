@@ -1,0 +1,82 @@
+{
+  "meta": {
+    "title": "भोपाल गैस त्रासदी — Storytelling Preview",
+    "kind": "documentary",
+    "disclaimer": "सांकेतिक पुनर्निर्माण; वास्तविक फुटेज नहीं। हिंदी न्यूरल वाचन।",
+    "sources": [
+      {
+        "title": "S1 | Department of Chemicals and Petrochemicals, Bhopal Gas Leak Disaster",
+        "url": "https://chemicals.gov.in/bhopal-gas-leak-disaster"
+      },
+      {
+        "title": "S2 | ICMR Bhopal Gas Report, Introduction",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720337800_bhopal_gas_report.pdf"
+      },
+      {
+        "title": "S3 | ICMR clinical technical report",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720338021_tech_rep_clinical.pdf"
+      },
+      {
+        "title": "S4 | Supreme Court judgment, 14 March 2023 (reported by Patna High Court)",
+        "url": "https://patnahighcourt.gov.in/ILR/viewpdf.aspx?ID=MjQ2-JAMhx5q0cHQ%3D&T=EN"
+      }
+    ]
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 12
+  },
+  "config": {
+    "animationMode": "hybrid",
+    "quality": "medium"
+  },
+  "scenes": [
+    {
+      "type": "landscape",
+      "duration": 15.958333333333334,
+      "caption": "भोपाल • 2 दिसंबर 1984",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "night",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narration": "storytelling-opening-1.wav",
+        "narrationVolume": 0.94
+      },
+      "chapter": "01 | भोपाल, 1984"
+    },
+    {
+      "type": "landscape",
+      "duration": 13.083333333333334,
+      "caption": "आबादी और औद्योगिक विकास",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [],
+      "audio": {
+        "narration": "storytelling-opening-2.wav",
+        "narrationVolume": 0.94
+      },
+      "chapter": "02 | औद्योगिक शहर"
+    }
+  ],
+  "intro": {
+    "enabled": true,
+    "duration": 5,
+    "style": "historical",
+    "title": "भोपाल गैस त्रासदी",
+    "narration": "storytelling-intro.wav",
+    "titleAnimation": true,
+    "music": true,
+    "mode": "inherit"
+  }
+}

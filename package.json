@@ -1,0 +1,46 @@
+{
+  "name": "untold-story",
+  "version": "1.2.4",
+  "description": "Independent code-based documentary animation engine",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts",
+    "render": "node scripts/render.mjs",
+    "preview": "node scripts/render.mjs stories/enhanced-demo.json --preview",
+    "smoke": "node scripts/render.mjs stories/enhanced-demo.json --smoke",
+    "wizard": "node scripts/wizard.mjs",
+    "ambience": "node scripts/generate-ambience.mjs",
+    "bhopal:draft": "node scripts/render.mjs stories/bhopal-1984.json --documentary-draft",
+    "bhopal:review": "node scripts/render.mjs stories/bhopal-1984.json --documentary-review",
+    "bhopal:full": "node scripts/render.mjs stories/bhopal-1984.json",
+    "bhopal:narration": "node scripts/generate-bhopal.mjs",
+    "narration:setup": "node scripts/setup-narration.mjs",
+    "narration:sample": "node scripts/narration-sample.mjs",
+    "intro:generate": "node scripts/generate-intro.mjs",
+    "storytelling:sample": "node scripts/generate-storytelling-sample.mjs",
+    "storytelling:preview": "node scripts/render.mjs stories/bhopal-storytelling-preview.json --documentary-review",
+    "prepare:story": "node scripts/prepare-story.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.242",
+    "@remotion/cli": "4.0.242",
+    "@remotion/media-utils": "4.0.242",
+    "@remotion/renderer": "4.0.242",
+    "@remotion/transitions": "4.0.242",
+    "espeak-ng": "1.0.2",
+    "msedge-tts": "2.0.0",
+    "onnxruntime-web": "1.22.0-dev.20250409-89f8206ba4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.242",
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/three": "0.160.0",
+    "typescript": "5.6.3"
+  },
+  "private": true
+}

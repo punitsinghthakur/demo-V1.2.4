@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validate,readStory} from '../scripts/validate.mjs';
+const source=()=>structuredClone(readStory('stories/valley-demo.json'));
+test('30-second reference story is valid',()=>assert.equal(source().scenes.reduce((a,v)=>a+v.duration,0),30));
+test('reject unsupported environment',()=>{let s=source();s.scenes[0].environment='fake';assert.throws(()=>validate(s),/environment/)});
+test('reject invalid flood level',()=>{let s=source();s.scenes[0].flood=2;assert.throws(()=>validate(s),/flood/)});
+test('reject empty documentaries sources',()=>{let s=source();s.meta.kind='documentary';assert.throws(()=>validate(s),/references/)});
+test('reject malformed scene',()=>{let s=source();s.scenes[0].duration=-1;assert.throws(()=>validate(s),/duration/)});
+test('reject unsupported type',()=>{let s=source();s.scenes[0].type='magical';assert.throws(()=>validate(s),/type/)});

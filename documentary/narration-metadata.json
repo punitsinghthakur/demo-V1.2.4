@@ -1,0 +1,10 @@
+{
+  "engine": "kokoro-onnx-wasm",
+  "language": "hi-IN",
+  "voice": "hm_omega",
+  "speed": 0.96,
+  "sampleRate": 24000,
+  "unsupportedPhonemes": [],
+  "duration": 443.2916666666667,
+  "sentenceCount": 63
+}

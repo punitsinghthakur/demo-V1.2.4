@@ -1,0 +1,8 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> untold-story@1.2.2 storytelling:sample
+> node scripts/generate-storytelling-sample.mjs
+
+Scene 1 15.958333333333334
+Scene 2 13.083333333333334
+Duration 34.04166666666667 unsupported []

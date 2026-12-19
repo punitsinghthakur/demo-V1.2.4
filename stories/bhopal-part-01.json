@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "भोपाल गैस त्रासदी — भाग 1: हादसे की शुरुआत",
+    "kind": "documentary",
+    "disclaimer": "सांकेतिक पुनर्निर्माण; वास्तविक फुटेज नहीं।",
+    "sources": [
+      {
+        "title": "S1 | Department of Chemicals and Petrochemicals, Bhopal Gas Leak Disaster",
+        "url": "https://chemicals.gov.in/bhopal-gas-leak-disaster"
+      },
+      {
+        "title": "S2 | ICMR Bhopal Gas Report, Introduction",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720337800_bhopal_gas_report.pdf"
+      },
+      {
+        "title": "S3 | ICMR clinical technical report",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720338021_tech_rep_clinical.pdf"
+      }
+    ]
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24
+  },
+  "config": {
+    "animationMode": "hybrid",
+    "quality": "medium"
+  },
+  "intro": {
+    "enabled": true,
+    "duration": 5,
+    "style": "historical",
+    "title": "भोपाल गैस त्रासदी — भाग 1",
+    "titleAnimation": true,
+    "music": true,
+    "mode": "inherit",
+    "text": "भोपाल गैस त्रासदी, पहला भाग।"
+  },
+  "scenes": [
+    {
+      "type": "landscape",
+      "caption": "भोपाल • दिसंबर 1984",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "night",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "chapter": "01 | भोपाल, 1984",
+      "narration": {
+        "lines": [
+          "बात है दो दिसंबर उन्नीस सौ चौरासी की। भोपाल, मध्य प्रदेश की राजधानी, एक आम शहर की तरह अपनी जिंदगी जी रहा था।",
+          "लेकिन उस रात जो हुआ, उसने हजारों परिवारों की जिंदगी बदल दी।"
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "caption": "कीटनाशक बनाने वाला कारखाना",
+      "environment": "industrial_city",
+      "industrialView": "factory",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [],
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "chapter": "02 | औद्योगिक शहर",
+      "info": {
+        "heading": "औद्योगिक सुरक्षा",
+        "items": [
+          "निगरानी",
+          "सुरक्षा प्रबंधन",
+          "समुदाय की सुरक्षा"
+        ]
+      },
+      "narration": {
+        "lines": [
+          "शहर में यूनियन कार्बाइड इंडिया लिमिटेड का कीटनाशक बनाने वाला कारखाना था। आसपास रिहायशी इलाके भी थे।",
+          "कारखाने में मिथाइल आइसोसाइनेट नाम का जहरीला रसायन इस्तेमाल होता था। ऐसे कारखानों में सुरक्षा की जिम्मेदारी बेहद अहम होती है।"
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "caption": "सुरक्षा व्यवस्था की विफलता",
+      "environment": "industrial_city",
+      "industrialView": "factory",
+      "weather": "clear",
+      "lighting": "night",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "chapter": "03 | त्रासदी की शुरुआत",
+      "narration": {
+        "lines": [
+          "भारतीय आयुर्विज्ञान अनुसंधान परिषद की रिपोर्ट में सुरक्षा व्यवस्था की गंभीर कमियों का जिक्र है।",
+          "दो और तीन दिसंबर की दरमियानी रात, जहरीली गैस वातावरण में निकल गई।",
+          "अब यह सिर्फ कारखाने का हादसा नहीं था। अगले भाग में देखेंगे कि इसका असर शहर के लोगों पर कैसे पड़ा।"
+        ],
+        "actions": [
+          {
+            "action": "gas_visual",
+            "lineIndex": 1,
+            "duration": 3
+          }
+        ]
+      }
+    }
+  ],
+  "autoNarration": true,
+  "narrationStyle": "historical"
+}

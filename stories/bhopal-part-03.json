@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "title": "भोपाल गैस त्रासदी — भाग 3: न्याय और सीख",
+    "kind": "documentary",
+    "disclaimer": "सांकेतिक पुनर्निर्माण; वास्तविक फुटेज नहीं।",
+    "sources": [
+      {
+        "title": "S1 | Department of Chemicals and Petrochemicals, Bhopal Gas Leak Disaster",
+        "url": "https://chemicals.gov.in/bhopal-gas-leak-disaster"
+      },
+      {
+        "title": "S2 | ICMR Bhopal Gas Report, Introduction",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720337800_bhopal_gas_report.pdf"
+      },
+      {
+        "title": "S3 | ICMR clinical technical report",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720338021_tech_rep_clinical.pdf"
+      }
+    ]
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24
+  },
+  "config": {
+    "animationMode": "hybrid",
+    "quality": "medium"
+  },
+  "intro": {
+    "enabled": true,
+    "duration": 5,
+    "style": "historical",
+    "title": "भोपाल गैस त्रासदी — भाग 3",
+    "titleAnimation": true,
+    "music": true,
+    "mode": "inherit",
+    "text": "भोपाल त्रासदी, तीसरा भाग।"
+  },
+  "scenes": [
+    {
+      "type": "landscape",
+      "caption": "दीर्घकालीन चिकित्सा सहायता",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [],
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "chapter": "01 | लंबा संघर्ष",
+      "info": {
+        "heading": "दीर्घकालीन स्वास्थ्य सहायता",
+        "items": [
+          "आंखें",
+          "फेफड़े",
+          "इलाज और निगरानी"
+        ]
+      },
+      "narration": {
+        "lines": [
+          "भोपाल गैस त्रासदी के बाद भी पीड़ितों की मुश्किलें खत्म नहीं हुई थीं। कई लोगों को लंबे समय तक इलाज और सहायता की जरूरत रही।",
+          "भारतीय आयुर्विज्ञान अनुसंधान परिषद ने प्रभावित लोगों की सेहत पर अध्ययन किए। आंखों और फेफड़ों की समस्याएं खास चिंता का विषय थीं।"
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "caption": "1985 का कानून • 1989 का समझौता",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [],
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "chapter": "02 | मुआवजा",
+      "info": {
+        "heading": "1989 का समझौता",
+        "stat": "$470M",
+        "detail": "47 करोड़ अमेरिकी डॉलर"
+      },
+      "narration": {
+        "lines": [
+          "उन्नीस सौ पचासी में गैस पीड़ितों के दावों के निपटारे के लिए कानून लागू हुआ।",
+          "फरवरी उन्नीस सौ नवासी में सर्वोच्च न्यायालय के निर्देशों के तहत सैंतालीस करोड़ अमेरिकी डॉलर का मुआवजा जमा किया गया।"
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "caption": "मानव जीवन सबसे पहले",
+      "environment": "industrial_city",
+      "industrialView": "memorial",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [],
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "chapter": "03 | भोपाल की सीख",
+      "narration": {
+        "lines": [
+          "भोपाल हमें याद दिलाता है कि किसी उद्योग का मुनाफा, इंसान की सुरक्षा से बड़ा नहीं होना चाहिए।",
+          "सही निगरानी, कर्मचारियों का प्रशिक्षण और आपातकाल की तैयारी बहुत जरूरी है।",
+          "यह कहानी उन सभी परिवारों को समर्पित है, जिनकी जिंदगी इस त्रासदी ने बदल दी।"
+        ]
+      }
+    }
+  ],
+  "autoNarration": true,
+  "narrationStyle": "historical"
+}

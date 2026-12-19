@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
+import {config,splitSentences,writeWav,RATE} from '../scripts/native-narration.mjs';
+test('default is Hindi native neural model only',()=>{const c=config();assert.equal(c.language,'hi-IN');assert.equal(c.engine,'kokoro-onnx');assert.equal(c.fallback,'error');assert.match(c.voice,/^h[fm]_/);});
+test('reject English voice and automatic fallback',()=>{assert.throws(()=>config({voice:'af_heart'}));assert.throws(()=>config({language:'en-US'}));assert.throws(()=>config({engine:'espeak'}));assert.throws(()=>config({fallback:'english'}));});
+test('allow four Hindi voices, reject unreasonable speeds',()=>{for(const voice of ['hm_omega','hm_psi','hf_alpha','hf_beta'])assert.equal(config({voice}).voice,voice);assert.throws(()=>config({speed:3}));});
+test('split Hindi sentence boundaries and reject romanized input',()=>{assert.deepEqual(splitSentences('नमस्ते। आप कैसे हैं?'),['नमस्ते।','आप कैसे हैं?']);assert.throws(()=>splitSentences('Namaste'));assert.throws(()=>splitSentences('साल 1984'));});
+test('PCM output reflects accurate real sample duration',()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hindi-wav-'));try{const f=path.join(dir,'test.wav');writeWav(f,new Float32Array(RATE));const b=fs.readFileSync(f);assert.equal(b.readUInt32LE(24),RATE);assert.equal(b.readUInt32LE(40),RATE*2);}finally{fs.rmSync(dir,{recursive:true,force:true});}});

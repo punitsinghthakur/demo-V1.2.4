@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "title": "भोपाल — ऑटो नैरेशन परीक्षण",
+    "kind": "documentary",
+    "disclaimer": "सांकेतिक पुनर्निर्माण; वास्तविक फुटेज नहीं।",
+    "sources": [
+      {
+        "title": "S1 | Department of Chemicals and Petrochemicals, Bhopal Gas Leak Disaster",
+        "url": "https://chemicals.gov.in/bhopal-gas-leak-disaster"
+      },
+      {
+        "title": "S2 | ICMR Bhopal Gas Report, Introduction",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720337800_bhopal_gas_report.pdf"
+      },
+      {
+        "title": "S3 | ICMR clinical technical report",
+        "url": "https://www.icmr.gov.in/icmrobject/custom_data/1720338021_tech_rep_clinical.pdf"
+      }
+    ]
+  },
+  "settings": {
+    "width": 640,
+    "height": 360,
+    "fps": 12
+  },
+  "config": {
+    "animationMode": "2d",
+    "quality": "medium"
+  },
+  "intro": {
+    "enabled": true,
+    "duration": 5,
+    "style": "historical",
+    "title": "भोपाल",
+    "titleAnimation": true,
+    "music": true,
+    "mode": "inherit",
+    "text": "भोपाल की कहानी।"
+  },
+  "scenes": [
+    {
+      "type": "landscape",
+      "caption": "लोग मदद की तलाश में",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "weather": "clear",
+      "lighting": "night",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [
+        "people"
+      ],
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "chapter": "01 | भोपाल, 1984",
+      "narration": {
+        "lines": [
+          "भोपाल के लोग मदद खोज रहे थे।"
+        ],
+        "actions": [
+          {
+            "action": "people_walk",
+            "lineIndex": 0,
+            "duration": 2
+          }
+        ]
+      }
+    }
+  ],
+  "autoNarration": true,
+  "narrationStyle": "historical"
+}

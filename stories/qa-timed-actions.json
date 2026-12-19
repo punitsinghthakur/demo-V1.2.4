@@ -1,0 +1,65 @@
+{
+  "meta": {
+    "title": "समय-सिंक परीक्षण — काल्पनिक दृश्य",
+    "kind": "fictional_demo",
+    "disclaimer": "काल्पनिक तकनीकी प्रदर्शन • वास्तविक घटना का फुटेज नहीं",
+    "sources": []
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24
+  },
+  "scenes": [
+    {
+      "type": "landscape",
+      "duration": 4,
+      "caption": "व्यक्ति चट्टान के पास खड़ा है",
+      "environment": "mountain_valley",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "aerial",
+      "flood": 0,
+      "animationMode": "2d",
+      "assets": [
+        "people"
+      ],
+      "cues": [
+        {
+          "action": "person_fall",
+          "at": 2,
+          "duration": 1.5,
+          "line": "व्यक्ति चट्टान से गिर गया",
+          "narration": "qa-sync-marker.wav"
+        }
+      ]
+    },
+    {
+      "type": "landscape",
+      "duration": 4,
+      "caption": "व्यक्ति चट्टान के पास खड़ा है",
+      "environment": "mountain_valley",
+      "weather": "clear",
+      "lighting": "day",
+      "camera": "aerial",
+      "flood": 0,
+      "animationMode": "3d",
+      "assets": [
+        "people"
+      ],
+      "cues": [
+        {
+          "action": "person_fall",
+          "at": 2,
+          "duration": 1.5,
+          "line": "व्यक्ति चट्टान से गिर गया",
+          "narration": "qa-sync-marker.wav"
+        }
+      ]
+    }
+  ],
+  "config": {
+    "animationMode": "hybrid",
+    "quality": "medium"
+  }
+}

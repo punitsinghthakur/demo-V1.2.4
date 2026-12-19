@@ -1,0 +1,4 @@
+- Replaced robotic waveform synthesis by Kokoro Indian Hindi neural waveform; four Hindi profiles, local CPU.
+- Added strict Hindi validation, no fallback, configurable speed/pause/threads.
+- Rebuilt narration, phrase timing, subtitles, source story; old release preserved.
+- Included offline weights, model license, setup docs and sample.

@@ -1,0 +1,11 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {introFor,introFrames,introScene} from '../scripts/intro.mjs';import {deliveryPlan} from '../scripts/storytelling.mjs';import {validate} from '../scripts/validate.mjs';import {modeFor} from '../scripts/config.mjs';
+const base=()=>JSON.parse(fs.readFileSync('stories/demo-hybrid.json'));
+const intro={enabled:true,duration:5,style:'historical',title:'कहानी',narration:'intro.wav',titleAnimation:true,music:true,mode:'inherit'};
+test('legacy off and explicit switch off',()=>{const s=base();assert.equal(introFrames(s,24),0);s.intro={enabled:false};assert.equal(introFor(s),null)});
+test('opening frame offset is exact',()=>{const s=base();s.intro={...intro};assert.equal(introFrames(s,24),120);assert.equal(introFrames(s,12),60);validate(s)});
+test('intro 2–5 seconds plus local voice required',()=>{const s=base();for(const x of [{duration:1.9},{duration:5.1},{narration:'../bad.wav'},{style:'fake'}]){s.intro={...intro,...x};assert.throws(()=>introFor(s))}});
+test('intro follows strict global mode and rejects conflict',()=>{const s=base();s.config.animationMode='3d';s.intro={...intro,mode:'2d'};assert.throws(()=>introFor(s));s.intro.mode='inherit';assert.equal(modeFor(s,introScene(s)),'3d');});
+test('intro clone never copies action, narration, or actors',()=>{const s=base();s.intro={...intro};const sc=introScene(s);assert.deepEqual(sc.assets,[]);assert.deepEqual(sc.cues,[]);assert.equal(sc.audio,undefined)});
+test('storytelling preserves line group timing and profile pacing',()=>{const lines=['यह कहानी है।','अब आगे सुनिए।'];const p=deliveryPlan(lines,'historical');assert.equal(p.length,2);assert.equal(p[1][0].lineIndex,1);assert.notEqual(deliveryPlan(lines,'suspense')[0][0].speed,p[0][0].speed)});
+test('explicit phrase plan rejects different words or bad pauses',()=>{assert.throws(()=>deliveryPlan(['यह कहानी है।'],'historical',[[{text:'बदल दिया।'}]]));assert.throws(()=>deliveryPlan(['यह कहानी है।'],'historical',[[{text:'यह कहानी है।',pauseAfter:8}]]))});

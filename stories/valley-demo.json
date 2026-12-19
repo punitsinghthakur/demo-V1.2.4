@@ -1,0 +1,16 @@
+{
+  "meta": {
+    "title": "पहाड़ों के बीच एक गाँव",
+    "kind": "fictional_demo",
+    "disclaimer": "काल्पनिक तकनीकी प्रदर्शन • वास्तविक घटना का फुटेज नहीं",
+    "sources": []
+  },
+  "settings": {"width": 1280, "height": 720, "fps": 24},
+  "scenes": [
+    {"type":"world3d","duration":6,"caption":"घाटी में बसा एक शांत गाँव","environment":"mountain_valley","weather":"clear","lighting":"day","camera":"aerial","flood":0},
+    {"type":"world3d","duration":7,"caption":"आसमान में घिरने लगे बादल","environment":"mountain_valley","weather":"rain","lighting":"overcast","camera":"orbit","flood":0},
+    {"type":"world3d","duration":8,"caption":"बारिश के बाद बढ़ता जलस्तर","environment":"mountain_valley","weather":"rain","lighting":"overcast","camera":"aerial","flood":1},
+    {"type":"world3d","duration":5,"caption":"रात में घाटी का दृश्य","environment":"mountain_valley","weather":"rain","lighting":"night","camera":"push","flood":0.8},
+    {"type":"timeline2d","duration":4,"caption":"घटना का दृश्यात्मक क्रम","steps":["बादल","तेज़ बारिश","जलस्तर बढ़ना"],"note":"यह एक काल्पनिक उदाहरण है।"}
+  ]
+}

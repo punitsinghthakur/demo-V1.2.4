@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "title": "घाटी में बदलता मौसम",
+    "kind": "fictional_demo",
+    "disclaimer": "काल्पनिक तकनीकी प्रदर्शन • वास्तविक घटना का फुटेज नहीं",
+    "sources": []
+  },
+  "settings": {
+    "width": 640,
+    "height": 360,
+    "fps": 12
+  },
+  "scenes": [
+    {
+      "type": "landscape",
+      "duration": 1,
+      "caption": "कस्टम रंग और बर्फ का परीक्षण",
+      "environment": "mountain_valley",
+      "weather": "snow",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "2d"
+    },
+    {
+      "type": "landscape",
+      "duration": 1,
+      "caption": "कस्टम रंग और बर्फ का परीक्षण",
+      "environment": "mountain_valley",
+      "weather": "snow",
+      "lighting": "day",
+      "camera": "pan",
+      "flood": 0,
+      "animationMode": "3d"
+    }
+  ],
+  "config": {
+    "animationMode": "hybrid",
+    "quality": "low",
+    "colors": {
+      "palette": "warm",
+      "custom": {
+        "sky": "#CF93E5",
+        "grass": "#527C45"
+      },
+      "saturation": 1.05
+    },
+    "environment": {
+      "shadows": false,
+      "textures": false,
+      "fog": false
+    }
+  }
+}

@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readStory,validate} from '../scripts/validate.mjs';import {cueProgress,cueTime,activeLine} from '../scripts/cues.mjs';
+const sample=()=>readStory('stories/qa-timed-actions.json');
+test('fall stays at starting position before cue and progresses only afterward',()=>{for(const s of sample().scenes){assert.equal(cueProgress(s,'person_fall',0),0);assert.equal(cueProgress(s,'person_fall',1.99),0);assert.equal(cueProgress(s,'person_fall',2),0);assert.equal(cueProgress(s,'person_fall',2.75),.5);assert.equal(cueProgress(s,'person_fall',4),1);assert.equal(cueTime(s,'person_fall',1.8),0);assert.equal(activeLine(s,1.9),s.caption);assert.equal(activeLine(s,2),'व्यक्ति चट्टान से गिर गया')}});
+test('invalid cues rejected',()=>{for(const c of [{at:-1},{duration:3},{action:'unknown'},{narration:'../voice.wav'}]){const s=sample();Object.assign(s.scenes[0].cues[0],c);assert.throws(()=>validate(s),/cues/)}});
+test('cue requires correct asset',()=>{const s=sample();s.scenes[0].assets=[];assert.throws(()=>validate(s),/required asset/)});
+test('cue progress defaults preserve legacy scenes',()=>{const s=sample().scenes[0];assert.equal(cueProgress(s,'flood_rise',2,.7),.7);assert.equal(cueTime(s,'car_move',2),2)});

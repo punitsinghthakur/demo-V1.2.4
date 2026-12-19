@@ -1,0 +1,45 @@
+{
+  "voice": "hm_omega",
+  "speed": 1.08,
+  "style": "historical",
+  "scenes": [
+    {
+      "duration": 4.666666666666667,
+      "start": 5,
+      "statements": [
+        {
+          "lineIndex": 0,
+          "text": "भोपाल के लोग मदद खोज रहे थे।",
+          "start": 0.1,
+          "end": 2.5880833333333335,
+          "speed": 1.0368,
+          "pauseAfter": 0.32
+        }
+      ],
+      "cues": [
+        {
+          "action": "people_walk",
+          "at": 2.6666666666666665,
+          "duration": 2,
+          "line": "भोपाल के लोग मदद खोज रहे थे।"
+        }
+      ]
+    }
+  ],
+  "intro": {
+    "duration": 5,
+    "spokenDuration": 1.4412916666666666,
+    "statements": [
+      {
+        "lineIndex": 0,
+        "text": "भोपाल की कहानी।",
+        "start": 0.1,
+        "end": 1.3212916666666668,
+        "speed": 1.1404800000000002,
+        "pauseAfter": 0
+      }
+    ]
+  },
+  "duration": 9.666666666666668,
+  "unsupportedPhonemes": []
+}
