@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "title": "रानीगंज • भाग 1",
+    "kind": "documentary",
+    "disclaimer": "सांकेतिक पुनर्निर्माण। दृश्य वास्तविक फुटेज नहीं हैं।",
+    "sources": [
+      {
+        "title": "The Indian Express | Mahabir Colliery rescue, November 1989",
+        "url": "https://indianexpress.com/article/entertainment/bollywood/mission-raniganj-real-story-akshay-kumar-how-jaswant-singh-gill-saved-lives-of-65-miners-8966702/"
+      },
+      {
+        "title": "The Tribune | Saviour of 65 souls",
+        "url": "https://www.tribuneindia.com/news/archive/life-style/saviour-of-65-souls-419825/"
+      }
+    ]
+  },
+  "settings": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24
+  },
+  "config": {
+    "animationMode": "2d",
+    "quality": "medium"
+  },
+  "autoNarration": true,
+  "narrationStyle": "historical",
+  "intro": {
+    "enabled": true,
+    "duration": 5,
+    "style": "historical",
+    "title": "रानीगंज • भाग 1",
+    "titleAnimation": true,
+    "music": true,
+    "mode": "2d",
+    "text": "रानीगंज की खदान में उस सुबह क्या हुआ था?"
+  },
+  "scenes": [
+    {
+      "type": "landscape",
+      "animationMode": "2d",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "lighting": "night",
+      "weather": "clear",
+      "camera": "pan",
+      "flood": 0,
+      "assets": [],
+      "caption": "पश्चिम बंगाल  •  13 नवंबर 1989",
+      "chapter": "रानीगंज  •  1989",
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "narration": {
+        "lines": [
+          "बात है तेरह नवंबर, उन्नीस सौ नवासी की। सुबह के करीब चार बजे थे।",
+          "रानीगंज की महाबीर कोयला खदान में रात की पाली अभी खत्म नहीं हुई थी।"
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "animationMode": "2d",
+      "environment": "industrial_city",
+      "industrialView": "factory",
+      "lighting": "night",
+      "weather": "clear",
+      "camera": "push",
+      "flood": 0,
+      "assets": [],
+      "caption": "महाबीर खदान  •  रात की पाली",
+      "chapter": "रानीगंज  •  1989",
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "narration": {
+        "lines": [
+          "जमीन से करीब तीन सौ बीस फीट नीचे, दो सौ बत्तीस मजदूर काम कर रहे थे।",
+          "तभी खदान के अंदर अचानक पानी भरने लगा।"
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "animationMode": "2d",
+      "environment": "industrial_city",
+      "industrialView": "factory",
+      "lighting": "night",
+      "weather": "clear",
+      "camera": "pan",
+      "flood": 0,
+      "assets": [
+        "people"
+      ],
+      "caption": "बाहर जाने का रास्ता",
+      "chapter": "रानीगंज  •  1989",
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "narration": {
+        "lines": [
+          "मजदूर लिफ्ट की तरफ बढ़े।",
+          "जो लोग उसके करीब थे, उनमें से एक सौ इकसठ को बाहर निकाल लिया गया। लेकिन दूर काम कर रहे लोगों का रास्ता पानी ने रोक लिया था।"
+        ],
+        "actions": [
+          {
+            "action": "people_walk",
+            "lineIndex": 0,
+            "duration": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "timeline2d",
+      "animationMode": "2d",
+      "caption": "कितने लोग नीचे रह गए थे?",
+      "steps": [
+        "232 मजदूर",
+        "161 बाहर"
+      ],
+      "note": "महाबीर कोयला खदान  •  सांकेतिक प्रस्तुति",
+      "narration": {
+        "lines": [
+          "अब जरा गिनती पर गौर कीजिए। दो सौ बत्तीस लोग नीचे गए थे। बाहर आए सिर्फ एक सौ इकसठ।",
+          "यानी इकहत्तर लोग अब भी नीचे थे।"
+        ]
+      }
+    },
+    {
+      "type": "landscape",
+      "animationMode": "2d",
+      "environment": "industrial_city",
+      "industrialView": "city",
+      "lighting": "night",
+      "weather": "clear",
+      "camera": "push",
+      "flood": 0,
+      "assets": [],
+      "caption": "जमीन के नीचे से एक खबर",
+      "chapter": "रानीगंज  •  1989",
+      "audio": {
+        "narrationVolume": 0.92
+      },
+      "narration": {
+        "lines": [
+          "फिर टेलीफोन पर एक खबर मिली। पैंसठ मजदूरों ने खदान के एक ऊँचे हिस्से में पनाह ले ली थी।",
+          "बाकी छह का उस वक्त कोई पता नहीं था।"
+        ]
+      }
+    },
+    {
+      "type": "timeline2d",
+      "animationMode": "2d",
+      "caption": "बचाव दल के सामने एक सवाल",
+      "steps": [
+        "नीचे मजदूर",
+        "बीच में पानी",
+        "ऊपर बचाव दल"
+      ],
+      "note": "महाबीर कोयला खदान  •  सांकेतिक प्रस्तुति",
+      "narration": {
+        "lines": [
+          "अब बचाव दल जानता था कि वो पैंसठ लोग कहाँ हैं। मगर जिस रास्ते से वे अंदर गए थे, वो तो पानी में डूब चुका था।",
+          "फिर उन्हें बाहर लाएँ कैसे?"
+        ]
+      }
+    }
+  ]
+}
