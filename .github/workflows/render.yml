@@ -1,14 +1,15 @@
 name: Render Untold Story
 on:
   push:
+    branches: ['**']
     paths:
       - 'stories/*.json'
   workflow_dispatch:
     inputs:
       story:
-        description: Story JSON path inside stories/
+        description: Story JSON path inside stories/ or all-bhopal
         required: true
-        default: stories/demo-hybrid.json
+        default: stories/bhopal-part-01.json
       preview:
         description: Render a low-resolution preview
         type: boolean
@@ -18,7 +19,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -41,8 +42,11 @@ jobs:
 
           if os.environ["EVENT_NAME"] == "workflow_dispatch":
               paths = [os.environ["MANUAL_STORY"]]
-              if not pattern.fullmatch(paths[0]) or not Path(paths[0]).is_file():
-                  raise SystemExit("Invalid or missing manual story JSON: " + paths[0])
+              if paths == ["all-bhopal"]:
+                  paths = [f"stories/bhopal-part-{i:02}.json" for i in range(1, 4)]
+              for p in paths:
+                  if not pattern.fullmatch(p) or not Path(p).is_file() or Path(p).is_symlink():
+                      raise SystemExit("Invalid or missing manual story JSON")
           else:
               root_import = False
               before, after = os.environ["BEFORE"], os.environ["AFTER"]
@@ -55,7 +59,7 @@ jobs:
                   # Verify the commit exists before treating absence of a parent as a root import.
                   git("cat-file", "-e", first + "^{commit}")
                   try:
-                      parent = git("rev-parse", "--quiet", "--verify", first + "^").strip()
+                      parent = git("rev-parse", "--verify", "--quiet", first + "^").strip()
                   except subprocess.CalledProcessError:
                       root_import = True
                       parent = git("hash-object", "-t", "tree", "/dev/null").strip()
@@ -71,7 +75,7 @@ jobs:
               invalid = [p for p in paths if p.startswith("stories/") and p.endswith(".json") and "/" not in p[len("stories/"):] and Path(p).is_file() and not pattern.fullmatch(p)]
               if invalid:
                   raise SystemExit("Invalid story filename (use ASCII letters, digits, hyphen, underscore, dot): " + repr(invalid))
-              paths = sorted({p for p in paths if pattern.fullmatch(p) and Path(p).is_file()})
+              paths = sorted({p for p in paths if pattern.fullmatch(p) and Path(p).is_file() and not Path(p).is_symlink()})
               if root_import:
                   selected = []
                   for p in paths:
@@ -100,7 +104,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libnss3 libatk-bridge2.0-0 libgbm1 libgtk-3-0 libasound2t64 ffmpeg
-          npm ci
+          npm ci --no-audit --no-fund
+          npm exec --no -- remotion browser ensure
+          npm run doctor --if-present
       - name: Test engine
         if: steps.selection.outputs.count != '0'
         run: |
@@ -143,4 +149,5 @@ jobs:
             out/prepared/*.json
             out/prepared/*.srt
           if-no-files-found: error
-          retention-days: 7
+          compression-level: 0
+          retention-days: 3
