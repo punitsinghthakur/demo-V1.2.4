@@ -1,0 +1,10 @@
+Initial repository import: select only self-contained autoNarration stories.
+Skipping legacy/demo on initial import: stories/bhopal-1984-V1.2.0.json
+Selected: ['stories/bhopal-part-01.json', 'stories/bhopal-part-02.json', 'stories/bhopal-part-03.json']
+Selected: ['stories/bhopal-part-01.json', 'stories/bhopal-part-02.json', 'stories/bhopal-part-03.json']
+Selected: ['stories/bhopal-part-01.json']
+Invalid or missing manual story JSON
+Selected: ['stories/bhopal-1984-V1.2.0.json', 'stories/valley-v1.1.json']
+Selected: ['stories/valley-v1.1.json']
+Selected: []
+PASS: YAML, bash syntax and 7 GitHub selection scenarios

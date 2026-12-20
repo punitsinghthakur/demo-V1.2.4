@@ -4,3 +4,9 @@ out/
 *.tmp
 
 public/audio/auto-*.wav
+
+.env.*
+*.pem
+*.key
+*.zip
+previews/

@@ -1,6 +1,6 @@
 {
   "name": "untold-story",
-  "version": "1.2.4",
+  "version": "1.3.0",
   "description": "Independent code-based documentary animation engine",
   "scripts": {
     "validate": "node scripts/validate.mjs",
@@ -21,7 +21,11 @@
     "intro:generate": "node scripts/generate-intro.mjs",
     "storytelling:sample": "node scripts/generate-storytelling-sample.mjs",
     "storytelling:preview": "node scripts/render.mjs stories/bhopal-storytelling-preview.json --documentary-review",
-    "prepare:story": "node scripts/prepare-story.mjs"
+    "prepare:story": "node scripts/prepare-story.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "setup:browser": "remotion browser ensure",
+    "local": "node scripts/wizard.mjs",
+    "watch:local": "node scripts/watch-local.mjs"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.242",
@@ -30,7 +34,6 @@
     "@remotion/renderer": "4.0.242",
     "@remotion/transitions": "4.0.242",
     "espeak-ng": "1.0.2",
-    "msedge-tts": "2.0.0",
     "onnxruntime-web": "1.22.0-dev.20250409-89f8206ba4",
     "react": "18.3.1",
     "react-dom": "18.3.1",

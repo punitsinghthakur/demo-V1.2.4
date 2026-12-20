@@ -1,3 +1,4 @@
+import {modes as voiceModes} from './voice-choice.mjs';
 import {introFor} from './intro.mjs';
 import {deliveryPlan,profiles} from './storytelling.mjs';
 import {actions} from './cues.mjs';
@@ -62,6 +63,7 @@ export function validate(s){
 }
 // Authoring input: validate the structural render projection before spending time on synthesis.
 export function validateAutoStory(source){
+ if(source && Object.hasOwn(source,'voiceMode')) check(voiceModes.includes(source.voiceMode),'voiceMode','invalid narrator selection');
  check(source?.autoNarration===true,'autoNarration','must be true for text-driven rendering');
  const q=structuredClone(source);delete q.autoNarration;
  const style=source.narrationStyle??'historical';

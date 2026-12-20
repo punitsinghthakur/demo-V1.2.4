@@ -1,4 +1,4 @@
-# Untold Story V1.2.4 — Windows PC setup (Hindi/Hinglish)
+# Untold Story V1.2.5 — Windows PC setup (Hindi/Hinglish)
 ## 1. Software
 - Windows 10/11, Node.js 22/24 (64-bit), VS Code optional, Chrome/browser optional for editor. Node installer: https://nodejs.org/
 - Old Intel i3, 8/16 GB RAM, integrated GPU: use Low + Fast Preview, close heavy apps, and keep concurrency 1. No guarantee on particular hardware; software WebGL and browser render can take minutes or longer.
@@ -14,7 +14,7 @@ npm -v
 npm ci
 npm run typecheck
 npm test
-npx remotion browser ensure
+npm run setup:browser
 ```
 ## 4. Make a video
 Double-click RENDER-WINDOWS.cmd. Choose story, global mode, quality and Fast/Smooth/Full render. Files written under out/; existing videos never overwritten.
@@ -25,7 +25,7 @@ Optional Windows PowerShell script tools/Make-Hindi-Narration.ps1 uses an alread
 ## 6. Troubleshooting
 - 'node' not recognized: install Node, open a new terminal.
 - Missing package: npm ci, check network/proxy.
-- Chrome not found: npx remotion browser ensure.
+- Chrome not found: npm run setup:browser.
 - GPU error: try software GL default swangle. PowerShell: $env:RENDER_GL="swiftshader"; npm run preview. CMD: set RENDER_GL=swiftshader then npm run preview. This alternative is not guaranteed on every machine.
 - Memory: close browser/apps; choose Low and Fast Preview; render short story; keep RENDER_CONCURRENCY=1.
 - Invalid story: npm run validate -- stories/your-file.json; correct error before render.
@@ -45,5 +45,5 @@ Use narration.config.json; language hi-IN, engine kokoro-onnx; select hm_omega, 
 ## V1.2.3 — mandatory opening + natural storytelling (takes precedence)
 Every newly authored video should have a 2–5 second subject introduction with Hindi narration, title, optional original music bed and configurable animation mode; explicit OFF and legacy compatibility allowed. Use story.intro schema and STORYTELLING-AND-INTRO.md. Generate audio first; reject overflow rather than clip or rush speech. Write natural spoken Hindi in thought groups, use narration.config.json delivery profile and optional per-phrase delivery (speed, pauseAfter, gain), and regenerate action cue offsets after audio changes. Punit approved the 34-second V1.2.3 sample; default narration speed is 1.08 (increased from 1.00). Keep the Hindi voice, phrase-level variations, and pauses; regenerate timing from PCM. Full-documentary regeneration remains to be run. Existing V1.2.1 body/review remain unchanged until full regeneration.
 
-## V1.2.4 — preferred single JSON authoring (takes precedence)
+## V1.2.5 — preferred single JSON authoring (takes precedence)
 Use autoNarration:true, intro.text, scenes[].narration.lines and optional narration.actions (zero-based lineIndex and duration). No WAV path, manual timestamp or scene duration required. The renderer compiles local Hindi speech at approved speed 1.08 and starts actions only after the narrated line ends. See AUTO-NARRATION-GITHUB.md and the three new stories/bhopal-part-*.json. Old pre-rendered JSON still accepted with its referenced audio files. GitHub workflow automatically triggers for new/modified stories/*.json, generates audio on runner, renders full settings and uploads MP4. No paid API.

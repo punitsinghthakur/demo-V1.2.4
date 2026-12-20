@@ -1,3 +1,6 @@
+# V1.3.0 GitHub Actions voice selection
+Use GITHUB-VOICE.md as the current guide. Default auto uses online Madhur, then retries a failed voice generation with bundled Kokoro. Use voiceMode on auto stories only. Manual selection takes priority. Earlier local-only guidance below applies to Kokoro. Do not run older direct-push helpers.
+
 # V1.2.1 — Indian Hindi neural narration
 Default: Kokoro-82M ONNX quantized (CPU), hm_omega Hindi male, speed 0.96, 24 kHz mono PCM. Hindi voice profiles hm_omega, hm_psi, hf_alpha, hf_beta only. Use narration.config.json to choose. No English voice or eSpeak waveform fallback; fail explicitly when the neural model/requirements are missing.
 

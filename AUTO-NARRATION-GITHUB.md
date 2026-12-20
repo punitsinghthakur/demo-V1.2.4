@@ -1,13 +1,17 @@
-# V1.2.4 — One JSON → Hindi neural voice → MP4
+# V1.3.0 GitHub Actions voice selection
+Use GITHUB-VOICE.md as the current guide. Default auto uses online Madhur, then retries a failed voice generation with bundled Kokoro. Use voiceMode on auto stories only. Manual selection takes priority. Earlier local-only guidance below applies to Kokoro. Do not run older direct-push helpers.
+
+# V1.3.0 — One JSON → Hindi neural voice → MP4
 **New recommended workflow:** author a single JSON in stories/ with `autoNarration: true`, including intro.text and each scene.narration.lines. No scene WAV uploads, timestamps or scene duration required. The local bundled Kokoro model uses the approved 1.08 base speed. The auto compiler makes WAVs and exact frame-aligned durations, then starts action cues after their referenced narrated line ends. It leaves source JSON unchanged.
 
 ## GitHub
-Install the upgrade patch over the V1.2.3 repository or upload the complete V1.2.4 source with model files. Ensure .github/workflows/render.yml is present at repository root, GitHub Actions enabled, bundled models/kokoro files tracked, and ordinary GitHub-hosted runner limits sufficient. Commit/push a new or edited stories/*.json using ASCII filename. This starts Render Untold Story. It validates source, synthesizes Hindi WAVs, renders MP4 and uploads artifacts; no paid voice API, API key, GPU, or external TTS needed. Three Bhopal stories are provided in the new format. Replace the old Bhopal JSONs with these three (they previously required WAVs). For an existing story, change/commit source JSON or use Actions > Render Untold Story > Run workflow. A batch push selects all changed story files, full quality for automatic runs, optional preview on manual runs. Artifacts (MP4, prepared JSON, SRT and timing) retained 7 days. WAVs are generated on the runner and are not pushed back; prepared JSON may reference ephemeral WAVs, so use the original auto JSON for reproducible future rendering. Initial dependency install requires internet; runner minutes/artifact storage subject to GitHub account limits; job timeout 60 min. No publishing performed by ChatGPT. Remote GitHub run not tested.
+Apply the complete V1.3.0 patch to V1.2.4, including .github/workflows/render.yml. See README.md. Push a new or changed stories/*.json or use Actions → Render Untold Story → Run workflow with a story path or all-bhopal. Three-day artifact retention, 180-minute limit per batch. Manual preview defaults on. Push uses configured quality.
 
 ## Local
 ```cmd
 npm ci
-npm run narration:setup
+npm run setup:browser
+npm run doctor
 npm run render -- stories/bhopal-part-01.json
 npm run render -- stories/bhopal-part-02.json
 npm run render -- stories/bhopal-part-03.json

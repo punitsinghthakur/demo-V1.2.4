@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createInterface} from 'node:readline/promises';
 import {spawnSync} from 'node:child_process';
-import {readStory} from './validate.mjs';
+import {readStory,readRawStory,validateAutoStory} from './validate.mjs';
 const files=fs.readdirSync('stories').filter(x=>/\.json$/i.test(x)).sort();
 const rl=createInterface({input:process.stdin,output:process.stdout});
 async function choose(title,options,defaultIndex=0){
@@ -13,8 +13,9 @@ async function choose(title,options,defaultIndex=0){
  return i;
 }
 try{
- const i=await choose('Story file',files,Math.max(0,files.indexOf('bhopal-1984.json')));
- const story=readStory(path.join('stories',files[i]));
+ const i=await choose('Story file',files,Math.max(0,files.indexOf('bhopal-part-01.json')));
+ const file=path.join('stories',files[i]),raw=readRawStory(file);
+ const story=raw.autoNarration===true?validateAutoStory(raw):readStory(file);
  const mode=['keep','2d','3d','hybrid'][await choose('Animation mode',['Keep story settings','2D only','3D only','Hybrid'])];
  if(mode==='3d'&&story.scenes.some(s=>s.type==='timeline2d'))throw Error('3D-only cannot render a 2D timeline. Choose Hybrid or a landscape-only story.');
  const quality=['low','medium','high'][await choose('Render quality',['Low (old PC)','Medium','High'],0)];

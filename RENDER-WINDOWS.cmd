@@ -6,7 +6,7 @@ if not exist node_modules\remotion (
  pause
  exit /b 1
 )
-call npm run wizard
+node scripts/wizard.mjs
 set RESULT=%ERRORLEVEL%
 echo Render exit code: %RESULT%
 pause

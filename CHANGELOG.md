@@ -1,3 +1,11 @@
+# V1.3.0
+GitHub manual, story and global voice controls. Integrated the Sanatan Saar Python Edge helper with word timing, FFmpeg conversion, silence trimming and whole-story Kokoro fallback. See GITHUB-VOICE.md.
+
+# V1.2.5
+- Restored the full manual and push workflow. Handle root commits, dotted names and multi-commit changes. Added all-bhopal and a temporary Git regression suite.
+- Removed the unused Edge speech dependency. Verify bundled Hindi voices and local browser. Write each scene WAV separately.
+- Fixed strict intro overrides, draft timing, wizard validation and dotted output names. Added Windows backup and optional local watcher.
+
 # V1.2.4 — JSON-only automatic narration and GitHub rendering
 - New autoNarration source schema with intro text, scene narration and semantic action lines.
 - Local neural compiler generates WAVs, measures duration and schedules post-line actions, emits prepared JSON/SRT/timing.

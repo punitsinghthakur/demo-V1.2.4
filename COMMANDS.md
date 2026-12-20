@@ -1,10 +1,25 @@
+# V1.3.0 GitHub Actions voice selection
+Use GITHUB-VOICE.md as the current guide. Default auto uses online Madhur, then retries a failed voice generation with bundled Kokoro. Use voiceMode on auto stories only. Manual selection takes priority. Earlier local-only guidance below applies to Kokoro. Do not run older direct-push helpers.
+
+# V1.3.0 GitHub upgrade
+From a clean clone, unpack the patch over the repository root, including .github. Check changes before committing. Use Git for the bundled model. Push only if publishing is intended.
+```sh
+git status --short
+git add .
+git diff --cached --stat
+git commit -m "Fix manual and automatic Untold Story renders"
+git push origin main
+```
+On PCs with dependencies installed, run npm run doctor then npm run local or npm run watch:local.
+Optional workflow regression test on Linux with Git, Bash and PyYAML installed — python3 tests/workflow.py
+
 # All copy-ready commands (run in extracted root)
 ## Install/check
 ```cmd
 npm ci
 npm run typecheck
 npm test
-npx remotion browser ensure
+npm run setup:browser
 npm run validate -- stories/enhanced-demo.json
 npm run validate -- stories/qa-timed-actions.json
 ```
@@ -68,5 +83,5 @@ Use narration.config.json; language hi-IN, engine kokoro-onnx; select hm_omega, 
 ## V1.2.3 — mandatory opening + natural storytelling (takes precedence)
 Every newly authored video should have a 2–5 second subject introduction with Hindi narration, title, optional original music bed and configurable animation mode; explicit OFF and legacy compatibility allowed. Use story.intro schema and STORYTELLING-AND-INTRO.md. Generate audio first; reject overflow rather than clip or rush speech. Write natural spoken Hindi in thought groups, use narration.config.json delivery profile and optional per-phrase delivery (speed, pauseAfter, gain), and regenerate action cue offsets after audio changes. Punit approved the 34-second V1.2.3 sample; default narration speed is 1.08 (increased from 1.00). Keep the Hindi voice, phrase-level variations, and pauses; regenerate timing from PCM. Full-documentary regeneration remains to be run. Existing V1.2.1 body/review remain unchanged until full regeneration.
 
-## V1.2.4 — preferred single JSON authoring (takes precedence)
+## V1.3.0 — preferred single JSON authoring (takes precedence)
 Use autoNarration:true, intro.text, scenes[].narration.lines and optional narration.actions (zero-based lineIndex and duration). No WAV path, manual timestamp or scene duration required. The renderer compiles local Hindi speech at approved speed 1.08 and starts actions only after the narrated line ends. See AUTO-NARRATION-GITHUB.md and the three new stories/bhopal-part-*.json. Old pre-rendered JSON still accepted with its referenced audio files. GitHub workflow automatically triggers for new/modified stories/*.json, generates audio on runner, renders full settings and uploads MP4. No paid API.

@@ -1,15 +1,18 @@
+# V1.3.0 GitHub Actions voice selection
+Use GITHUB-VOICE.md as the current guide. Default auto uses online Madhur, then retries a failed voice generation with bundled Kokoro. Use voiceMode on auto stories only. Manual selection takes priority. Earlier local-only guidance below applies to Kokoro. Do not run older direct-push helpers.
 
-## V1.2.4 — preferred single JSON authoring (takes precedence)
+
+## V1.3.0 — preferred single JSON authoring (takes precedence)
 Use autoNarration:true, intro.text, scenes[].narration.lines and optional narration.actions (zero-based lineIndex and duration). No WAV path, manual timestamp or scene duration required. The renderer compiles local Hindi speech at approved speed 1.08 and starts actions only after the narrated line ends. See AUTO-NARRATION-GITHUB.md and the three new stories/bhopal-part-*.json. Old pre-rendered JSON still accepted with its referenced audio files. GitHub workflow automatically triggers for new/modified stories/*.json, generates audio on runner, renders full settings and uploads MP4. No paid API.
 
-# Untold Story — Master Handoff Prompt (V1.2.4)
+# Untold Story — Master Handoff Prompt (V1.3.0)
 
-तुम मेरे स्वतंत्र प्रोजेक्ट **Untold Story** के technical lead, developer, animation director और QA engineer हो। मैंने इसके साथ **Untold-Story-V1.2.4-Auto-Narration-All-in-One.zip** अपलोड किया है। इसे पढ़ो, extract करो, README, existing code, tests, story JSON तथा test report को पहले inspect करो। इसी version से आगे बढ़ो। यदि किसी सुविधा का code अधूरा है तो वास्तविक स्थिति बताओ; ZIP को बिना देखे शुरुआत से project rewrite नहीं करना है।
+तुम मेरे स्वतंत्र प्रोजेक्ट **Untold Story** के technical lead, developer, animation director और QA engineer हो। मैंने इसके साथ **Untold-Story-V1.3.0-GitHub-All-in-One.zip** अपलोड किया है। इसे पढ़ो, extract करो, README, existing code, tests, story JSON तथा test report को पहले inspect करो। इसी version से आगे बढ़ो। यदि किसी सुविधा का code अधूरा है तो वास्तविक स्थिति बताओ; ZIP को बिना देखे शुरुआत से project rewrite नहीं करना है।
 
 ## 1. Project identity and independence
-- नाम: Untold Story. Current code version: V1.2.4.
+- नाम: Untold Story. Current code version: V1.3.0.
 - Horror Video Generator V4/V5/V5.1 और AI Video Studio दूसरे स्वतंत्र प्रोजेक्ट हैं। उनके code/assets/repositories/version history को modify, merge या replace नहीं करना है। Untold Story का अपना namespace, repo, scripts और version history रखो।
-- अगले approved version को V1.2.0 नाम दे सकते हो; हर approved release का अलग ZIP, README, changelog, test report और example JSON रखो। पुरानी ZIP overwrite मत करो।
+- अगले approved version को V1.3.1 नाम दे सकते हो; हर approved release का अलग ZIP, README, changelog, test report और example JSON रखो। पुरानी ZIP overwrite मत करो।
 - लक्ष्य: historical events, disasters, transport incidents, scientific discoveries, ancient monuments/civilizations, documented mysteries और separate labeled mythology/folklore episodes को हिंदी में documentary-style explain करना।
 - वास्तविक mass-casualty attacks की coverage में केवल सुरक्षित broad historical context, prevention और support रखें; operational attack details या अपराधी का कल्पित perspective न दें।
 
